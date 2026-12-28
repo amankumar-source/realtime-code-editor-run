@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: codejunction-realtime-editor
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EXECUTION_PROVIDER
+        value: wandbox
+      - key: MAX_ROOMS
+        value: "1000"
+      - key: MAX_USERS_PER_ROOM
+        value: "25"

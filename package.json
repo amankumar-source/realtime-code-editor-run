@@ -1,14 +1,15 @@
 {
-  "name": "code_editor",
+  "name": "codejunction-realtime-editor",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Production-ready real-time collaborative code editor powered by React, Monaco Editor, Express, and Socket.IO.",
+  "main": "backend/index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node backend/tests/integration.test.js",
     "start": "node backend/index.js",
     "dev": "nodemon backend/index.js",
-    "build": "npm install && cd frontend && npm install && npm run build"
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm install && npm --prefix frontend install && npm --prefix frontend run build"
   },
   "keywords": [],
   "author": "",

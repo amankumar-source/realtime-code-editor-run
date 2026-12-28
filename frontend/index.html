@@ -1,33 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <!-- Primary SEO -->
-    <title>CodeJunction – Real-Time Collaborative Code Editor</title>
+    <title>CodeJunction — Real-Time Collaborative Code Editor</title>
     <meta
       name="description"
-      content="CodeJunction is a real-time collaborative code editor. Share a room, write code together, and run it instantly — no account needed."
+      content="CodeJunction is a real-time collaborative code editor built on Monaco and Socket.IO. Share a room, edit together, and run JavaScript, Python, Java, C++, C, and Rust."
     />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph (social sharing previews) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="CodeJunction – Real-Time Collaborative Code Editor" />
+    <meta property="og:title" content="CodeJunction — Real-Time Collaborative Code Editor" />
     <meta
       property="og:description"
-      content="Write and run code together in real-time. Share a room ID and start collaborating instantly."
+      content="Write, debug, and run code together in real-time across 8 languages. No account required."
     />
 
-    <!-- Performance: preconnect to Socket.IO backend to reduce handshake latency -->
-    <link rel="preconnect" href="https://realtime-code-editor-run.onrender.com" />
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Theme color for mobile browsers (matches dark sidebar bg) -->
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#0b0e14" />
   </head>
   <body>
     <div id="root"></div>
