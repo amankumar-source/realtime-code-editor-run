@@ -18,8 +18,10 @@ export const ALLOWED_ORIGINS = rawOrigins
   .map((o) => o.trim())
   .filter(Boolean);
 
-// Optional execution provider: "wandbox" (default, no key required) or "piston" (self-hosted/whitelisted)
-export const EXECUTION_PROVIDER = (process.env.EXECUTION_PROVIDER || "wandbox").toLowerCase();
+// Execution provider: "auto" (default: Paiza.io -> Wandbox fallback), "paiza", "wandbox", or "piston"
+export const EXECUTION_PROVIDER = (process.env.EXECUTION_PROVIDER || "auto").toLowerCase();
+export const PAIZA_API_URL = (process.env.PAIZA_API_URL || "https://api.paiza.io/runners").replace(/\/+$/, "");
+export const PAIZA_API_KEY = process.env.PAIZA_API_KEY || "guest";
 export const PISTON_API_URL = (process.env.PISTON_API_URL || "https://emkc.org/api/v2/piston").replace(/\/+$/, "");
 export const PISTON_API_KEY = process.env.PISTON_API_KEY || "";
 export const WANDBOX_API_URL = (process.env.WANDBOX_API_URL || "https://wandbox.org/api").replace(/\/+$/, "");
@@ -66,6 +68,7 @@ export const LANGUAGES = {
     fileName: "main.js",
     extension: "js",
     monacoLanguage: "javascript",
+    paizaLanguage: "javascript",
     wandboxMatch: /^nodejs-(\d+\.\d+\.\d+)$/,
     wandboxFallback: "nodejs-20.17.0",
     pistonLanguage: "javascript",
@@ -83,6 +86,7 @@ console.log(greet("Developer"));
     fileName: "main.py",
     extension: "py",
     monacoLanguage: "python",
+    paizaLanguage: "python3",
     wandboxMatch: /^cpython-(3\.\d+\.\d+)$/,
     wandboxFallback: "cpython-3.12.16",
     pistonLanguage: "python",
@@ -100,6 +104,7 @@ if __name__ == "__main__":
     fileName: "Main.java",
     extension: "java",
     monacoLanguage: "java",
+    paizaLanguage: "java",
     wandboxMatch: /^openjdk-jdk-(\d+\+\d+)$/,
     wandboxFallback: "openjdk-jdk-22+36",
     pistonLanguage: "java",
@@ -117,6 +122,7 @@ public class Main {
     fileName: "main.cpp",
     extension: "cpp",
     monacoLanguage: "cpp",
+    paizaLanguage: "cpp",
     wandboxMatch: /^gcc-(\d+\.\d+\.\d+)$/,
     wandboxFallback: "gcc-13.2.0",
     pistonLanguage: "cpp",
@@ -137,6 +143,7 @@ int main() {
     fileName: "main.c",
     extension: "c",
     monacoLanguage: "c",
+    paizaLanguage: "c",
     wandboxMatch: /^gcc-(\d+\.\d+\.\d+)-c$/,
     wandboxFallback: "gcc-13.2.0-c",
     pistonLanguage: "c",
@@ -155,6 +162,7 @@ int main(void) {
     fileName: "main.rs",
     extension: "rs",
     monacoLanguage: "rust",
+    paizaLanguage: "rust",
     wandboxMatch: /^rust-(\d+\.\d+\.\d+)$/,
     wandboxFallback: "rust-1.85.1",
     pistonLanguage: "rust",

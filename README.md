@@ -10,7 +10,7 @@ CodeJunction is a production-grade, real-time collaborative code editor built wi
 - **Monaco Editor Workspace** — Full VS Code-grade editing experience with syntax highlighting, bracket pair colorization, cursor position tracking, word wrap, tab size, font size controls, optional minimap, copy code, and file download.
 - **6 Verified Languages** — JavaScript, Python, Java, C++, C, and Rust with starter templates and dynamic compiler discovery.
 - **Live Execution & Custom Input (`stdin`)** — Synced `stdin` panel, flushed edit broadcast on run, separated execution status badges (`Success` / `Error`), exit code, duration timing, compiler version metadata, copy/clear controls, and live running indicators across the room.
-- **Smart Execution Provider** — Uses the open [Wandbox](https://wandbox.org/) compilation API by default (with automatic latest-compiler discovery and retry logic). Supports self-hosted or whitelisted Piston instances via environment variables.
+- **Smart Multi-Provider Execution** — Uses [Paiza.io](https://paiza.io/) as the primary cloud-friendly runner (~1.2–2.1s across all 6 languages) with automatic fallback to [Wandbox](https://wandbox.org/) on `403`/`429`/`5xx`/network errors, plus optional self-hosted/whitelisted Piston support via environment variables.
   > *Note: As of February 2026, the public Piston API (`emkc.org`) requires whitelisting/authentication (`401 Unauthorized`).*
 - **Room Management & Sharing** — Generate unique room IDs, copy room IDs, or share one-click invite links (`?room=<id>`). Duplicate display names are safely supported via unique socket identities and distinct collaborator colors.
 - **Modern UI & Themes** — Token-driven Dark and Light themes, resizable console panel, keyboard shortcuts (`Ctrl/Cmd+Enter` to run, `Ctrl/Cmd+S` to download), confirmation modals, stacked toast notifications, error boundary, and responsive desktop/tablet/mobile layouts.
@@ -163,8 +163,10 @@ This builds `frontend/dist` and serves both the SPA and Socket.IO server from Ex
 | `PORT` | `5000` | HTTP & WebSocket server port |
 | `NODE_ENV` | `development` | Environment mode (`development` / `production`) |
 | `ALLOWED_ORIGINS` | *(localhost in dev)* | Comma-separated CORS origin allowlist |
-| `EXECUTION_PROVIDER` | `wandbox` | `wandbox` or `piston` |
-| `WANDBOX_API_URL` | `https://wandbox.org/api` | Wandbox API base URL |
+| `EXECUTION_PROVIDER` | `auto` | `auto` (Paiza.io → Wandbox fallback), `paiza`, `wandbox`, or `piston` |
+| `PAIZA_API_URL` | `https://api.paiza.io/runners` | Paiza.io runner API base URL |
+| `PAIZA_API_KEY` | `guest` | Paiza.io API key |
+| `WANDBOX_API_URL` | `https://wandbox.org/api` | Wandbox fallback API base URL |
 | `PISTON_API_URL` | — | Self-hosted/whitelisted Piston API base URL |
 | `PISTON_API_KEY` | — | Optional Bearer token for Piston API |
 | `KEEP_ALIVE_URL` | — | Optional Render health ping URL |

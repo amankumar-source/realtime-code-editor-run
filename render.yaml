@@ -10,7 +10,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: EXECUTION_PROVIDER
-        value: wandbox
+        value: auto
       - key: MAX_ROOMS
         value: "1000"
       - key: MAX_USERS_PER_ROOM
